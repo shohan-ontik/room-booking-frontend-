@@ -36,3 +36,43 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Folder structure
+
+- **Pages:** all routes live in `src/app/`. Keep each `page.tsx` thin: it composes components and doesn't hold large blocks of UI.
+- **Page components:** components that belong to one page live in `src/components/pages/<page-name>/`, not next to the route in `src/app/`. Name the folder after the route.
+
+```text
+src/
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx                  # /
+│   └── bookings/
+│       └── page.tsx              # /bookings
+└── components/
+    └── pages/
+        ├── home/                 # components for /
+        └── bookings/             # components for /bookings
+            └── BookingList.tsx
+```
+
+The `bookings` names are examples.
+
+## React / TypeScript
+
+- Use TypeScript types for component props.
+- Prefer existing project components and helpers before adding new abstractions.
+- Keep changes scoped to the requested behavior.
+- If any file grows beyond 200 lines, divide it into separate focused components or helpers.
+
+## UI theme
+
+All UI work must follow the Ontik Suite theme in [THEME.md](THEME.md). Read it before you write or restyle any component.
+
+- Design dark-first with Slate neutral surfaces, Indigo primary actions, and the semantic colors THEME.md defines (Emerald, Amber, Rose, Purple, Blue/Sky). Don't invent new colors.
+- This project uses Tailwind CSS v4, so follow **Option A**, not Option B. Color names are in `tailwind.config.ts` (loaded by `@config` in `src/app/globals.css`), and their light and dark values are in `globals.css`. Update both when you add a color.
+- Dark mode is class-based (`.dark` on `<html>`) and is the default. Use the anti-flash `<head>` script from THEME.md in `src/app/layout.tsx`.
+- Reuse the component recipes (card, popover, buttons, badges), motion presets, and scrollbar styles from THEME.md. Don't write one-off styles.
+- The source-file links in THEME.md §4 point to other repos. They are not in this project.
+
+@THEME.md
