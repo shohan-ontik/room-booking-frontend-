@@ -1,15 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { auth } from "@/lib/auth";
+import { ACCESS_TOKEN_COOKIE } from "@/lib/authToken";
 
 /** Sends signed-out visitors to the sign-in page, and signed-in ones past it. */
-export async function proxy(request: NextRequest) {
-  const session = await auth.api.getSession({ headers: request.headers });
+export function proxy(request: NextRequest) {
+  const signedIn = Boolean(request.cookies.get(ACCESS_TOKEN_COOKIE)?.value);
   const onSignIn = request.nextUrl.pathname === "/signin";
 
-  if (!session && !onSignIn) {
+  if (!signedIn && !onSignIn) {
     return NextResponse.redirect(new URL("/signin", request.url));
   }
-  if (session && onSignIn) {
+  if (signedIn && onSignIn) {
     return NextResponse.redirect(new URL("/", request.url));
   }
   return NextResponse.next();

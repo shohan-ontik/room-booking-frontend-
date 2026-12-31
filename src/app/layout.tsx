@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { QueryProvider } from "@/components/QueryProvider";
 import { TopBar } from "@/components/layout/TopBar";
 import "./globals.css";
 
@@ -17,8 +18,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-full flex-col">
-        <TopBar />
-        {children}
+        <QueryProvider>
+          <TopBar />
+          {children}
+        </QueryProvider>
       </body>
     </html>
   );

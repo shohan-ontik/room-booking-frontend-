@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { BrandMark } from "@/components/BrandMark";
-import { GoogleButton } from "@/components/pages/signin/GoogleButton";
-import { signInWithGoogle } from "@/lib/authActions";
+import { GoogleSignIn } from "@/components/pages/signin/GoogleSignIn";
 import { card } from "@/lib/ui";
 
 /** `children` is the slot for an error message. */
@@ -14,9 +13,7 @@ export function SignInCard({ children }: { children: ReactNode }) {
       </h1>
       <p className="mt-1.5 text-center text-sm text-helper">Use your work Google account.</p>
       {children}
-      <form action={signInWithGoogle} className="mt-6">
-        <GoogleButton />
-      </form>
+      <GoogleSignIn clientId={process.env.GOOGLE_CLIENT_ID ?? ""} />
     </div>
   );
 }
